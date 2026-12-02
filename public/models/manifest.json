@@ -41,6 +41,30 @@
       "file": "original/parts/meridian_ring.stl"
     },
     {
+      "id": "mount_screw_1",
+      "name": "Printed M4 mounting screw A",
+      "step": 2,
+      "color": "#5c5b55",
+      "explode": [
+        0,
+        0,
+        32
+      ],
+      "file": "original/parts/mount_screw_1.stl"
+    },
+    {
+      "id": "mount_screw_2",
+      "name": "Printed M4 mounting screw B",
+      "step": 2,
+      "color": "#5c5b55",
+      "explode": [
+        0,
+        0,
+        32
+      ],
+      "file": "original/parts/mount_screw_2.stl"
+    },
+    {
       "id": "protractor_plate",
       "name": "Protractor plate",
       "step": 3,
@@ -75,6 +99,18 @@
         82
       ],
       "file": "original/parts/quadrant_ring.stl"
+    },
+    {
+      "id": "central_retainer",
+      "name": "Printed M4 central retainer",
+      "step": 5,
+      "color": "#5c5b55",
+      "explode": [
+        0,
+        0,
+        112
+      ],
+      "file": "original/parts/central_retainer.stl"
     },
     {
       "id": "latitude_slider",

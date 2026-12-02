@@ -6,6 +6,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import trimesh
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,9 +15,12 @@ OUT = ROOT / "public" / "models"
 PARTS = [
     ("base_plate", "Base plate", 1),
     ("meridian_ring", "Meridian ring", 2),
+    ("mount_screw_1", "Printed M4 mounting screw A", 2),
+    ("mount_screw_2", "Printed M4 mounting screw B", 2),
     ("protractor_plate", "Protractor plate", 3),
     ("rotating_ring", "Rotating ring and cross wires", 4),
     ("quadrant_ring", "Ninety-degree quadrant", 5),
+    ("central_retainer", "Printed M4 central retainer", 5),
     ("latitude_slider", "Latitude slider", 6),
     ("angle_ruler", "Straight angle ruler", 7),
     ("curved_ruler_1", "Flexible arc ruler A", 8),
@@ -32,6 +36,9 @@ COLORS = {
     "angle_ruler": "#d6673c",
     "curved_ruler_1": "#d7c295",
     "curved_ruler_2": "#9e7b50",
+    "mount_screw_1": "#5c5b55",
+    "mount_screw_2": "#5c5b55",
+    "central_retainer": "#5c5b55",
 }
 EXPLODE = {
     "base_plate": [0, 0, 0],
@@ -43,7 +50,24 @@ EXPLODE = {
     "angle_ruler": [0, 0, 122],
     "curved_ruler_1": [0, 0, 142],
     "curved_ruler_2": [0, 0, 162],
+    "mount_screw_1": [0, 0, 32],
+    "mount_screw_2": [0, 0, 32],
+    "central_retainer": [0, 0, 112],
 }
+
+
+def export_print_mesh(mesh, variant, part):
+    printed = mesh.copy()
+    if part in {"meridian_ring", "mount_screw_1", "mount_screw_2", "central_retainer"}:
+        printed.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
+    center = (printed.bounds[0] + printed.bounds[1]) / 2
+    printed.apply_translation([-center[0], -center[1], -printed.bounds[0, 2]])
+    if not printed.is_watertight or not printed.is_winding_consistent:
+        raise RuntimeError(f"Invalid print mesh: {variant}/{part}")
+    path = OUT / variant / "print" / f"{part}.stl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    printed.export(path)
+    return path
 
 
 def build_one(job):
@@ -68,6 +92,7 @@ def build_one(job):
     if not mesh.is_watertight or not mesh.is_winding_consistent:
         raise RuntimeError(f"Invalid mesh: {variant}/{part}")
     mesh.export(destination)
+    print_path = export_print_mesh(mesh, variant, part)
     report = {
         "part": part,
         "watertight": bool(mesh.is_watertight),
@@ -77,6 +102,7 @@ def build_one(job):
         "volume_mm3": round(float(mesh.volume), 3),
         "bounds_mm": mesh.bounds.tolist(),
         "removed_micro_bodies": removed_bodies,
+        "print_file": str(print_path.relative_to(OUT)),
         "openscad_log": result.stderr.strip().splitlines()[-1:],
     }
     return variant, part, destination, mesh, report
@@ -136,14 +162,19 @@ def main():
     with zipfile.ZipFile(OUT / "yangdoui_parts.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for variant in ("original", "modern"):
             for part, _, _ in PARTS:
-                path = OUT / variant / "parts" / f"{part}.stl"
+                path = OUT / variant / "print" / f"{part}.stl"
                 archive.write(path, f"{variant}/{part}.stl")
         archive.writestr(
             "PRINTING.txt",
-            "Units: millimetres. Print the individual parts, not the assembled STL.\n"
-            "Outer diameter: 240 mm. Mounting holes: 2.4 mm.\n"
+            "Units: millimetres. Print the files in the variant folders, not the assembled STL.\n"
+            "Structural parts: PLA or PETG, 0.2 mm layers, 4 walls, 30 percent infill.\n"
+            "Mounting and central screws: PETG recommended, 0.16 mm layers, 6 walls.\n"
+            "Arc rulers: TPU 95A, 0.2 mm layers, 100 percent infill, slow print.\n"
+            "No supports are required in the supplied print orientations.\n"
+            "The meridian ring is engraved-face down; screws are head down.\n"
+            "Printed M4 threads may need one gentle trial fit; do not force a cold PLA screw.\n"
             "Original and modern variants have identical construction geometry.\n"
-            "The two 480 mm arc rulers are shown in a circular storage shape.\n",
+            "The two 480 mm TPU arc rulers can be bent to the required measuring arcs.\n",
         )
     print("Build and mesh validation complete")
 

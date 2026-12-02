@@ -4,9 +4,9 @@
       "part": "base_plate",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 160,
-      "faces": 324,
-      "volume_mm3": 540693.305,
+      "vertices": 5142,
+      "faces": 10280,
+      "volume_mm3": 540616.558,
       "bounds_mm": [
         [
           -130.0,
@@ -20,6 +20,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/base_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -28,9 +29,9 @@
       "part": "meridian_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 7892,
-      "faces": 15792,
-      "volume_mm3": 16068.743,
+      "vertices": 7940,
+      "faces": 15888,
+      "volume_mm3": 15927.192,
       "bounds_mm": [
         [
           -120.0,
@@ -44,6 +45,57 @@
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/meridian_ring.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "mount_screw_1",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 2835,
+      "faces": 5666,
+      "volume_mm3": 277.312,
+      "bounds_mm": [
+        [
+          -88.5482,
+          -88.5482,
+          1.692
+        ],
+        [
+          -77.8482,
+          -77.8482,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "original/print/mount_screw_1.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "mount_screw_2",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 2835,
+      "faces": 5666,
+      "volume_mm3": 277.312,
+      "bounds_mm": [
+        [
+          77.8482,
+          -88.5482,
+          1.692
+        ],
+        [
+          88.5482,
+          -77.8482,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "original/print/mount_screw_2.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -52,9 +104,9 @@
       "part": "protractor_plate",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 10832,
-      "faces": 21660,
-      "volume_mm3": 64289.532,
+      "vertices": 10918,
+      "faces": 21832,
+      "volume_mm3": 59712.551,
       "bounds_mm": [
         [
           -114.85,
@@ -64,10 +116,11 @@
         [
           114.85,
           114.85,
-          11.12
+          10.9
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/protractor_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -76,22 +129,23 @@
       "part": "rotating_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 1040,
-      "faces": 2092,
-      "volume_mm3": 13439.797,
+      "vertices": 2481,
+      "faces": 4978,
+      "volume_mm3": 13425.34,
       "bounds_mm": [
         [
           -115.0,
           -115.0,
-          11.12
+          10.9
         ],
         [
           115.0,
           115.0,
-          14.24
+          14.02
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/rotating_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -100,22 +154,48 @@
       "part": "quadrant_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 380,
-      "faces": 760,
-      "volume_mm3": 816.895,
+      "vertices": 400,
+      "faces": 796,
+      "volume_mm3": 810.913,
       "bounds_mm": [
         [
           -0.7,
           -0.7,
-          14.24
+          15.22
         ],
         [
           110.0,
           110.0,
-          15.44
+          16.42
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/quadrant_ring.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "central_retainer",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1783,
+      "faces": 3562,
+      "volume_mm3": 221.751,
+      "bounds_mm": [
+        [
+          -5.35,
+          -5.35,
+          10.592
+        ],
+        [
+          5.35,
+          5.35,
+          18.77
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "original/print/central_retainer.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -126,20 +206,21 @@
       "winding_consistent": true,
       "vertices": 16,
       "faces": 28,
-      "volume_mm3": 1140.467,
+      "volume_mm3": 1133.693,
       "bounds_mm": [
         [
-          -103.697,
+          -103.397,
           39.66,
-          15.44
+          14.02
         ],
         [
-          103.697,
+          103.397,
           44.34,
-          16.64
+          15.22
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/latitude_slider.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -155,15 +236,16 @@
         [
           34.2,
           0.0,
-          16.64
+          16.42
         ],
         [
           35.8,
           106.391,
-          17.84
+          17.62
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/angle_ruler.stl",
       "openscad_log": [
         "   Facets:          6"
       ]
@@ -174,20 +256,21 @@
       "winding_consistent": true,
       "vertices": 1440,
       "faces": 2876,
-      "volume_mm3": 918.994,
+      "volume_mm3": 765.83,
       "bounds_mm": [
         [
-          -84.1944,
-          -77.1944,
-          17.84
+          -84.3944,
+          -77.3944,
+          17.62
         ],
         [
-          70.1944,
-          77.1944,
-          19.04
+          70.3944,
+          77.3944,
+          18.42
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/curved_ruler_1.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -198,20 +281,21 @@
       "winding_consistent": true,
       "vertices": 1440,
       "faces": 2876,
-      "volume_mm3": 918.994,
+      "volume_mm3": 765.83,
       "bounds_mm": [
         [
-          -70.1944,
-          -77.1944,
-          19.04
+          -70.3944,
+          -77.3944,
+          18.42
         ],
         [
-          84.1944,
-          77.1944,
-          20.24
+          84.3944,
+          77.3944,
+          19.22
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "original/print/curved_ruler_2.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -222,9 +306,9 @@
       "part": "base_plate",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 160,
-      "faces": 324,
-      "volume_mm3": 540693.305,
+      "vertices": 5142,
+      "faces": 10280,
+      "volume_mm3": 540616.558,
       "bounds_mm": [
         [
           -130.0,
@@ -238,6 +322,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/base_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -246,9 +331,9 @@
       "part": "meridian_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 13446,
-      "faces": 26900,
-      "volume_mm3": 16054.377,
+      "vertices": 13494,
+      "faces": 26996,
+      "volume_mm3": 15912.827,
       "bounds_mm": [
         [
           -120.0,
@@ -262,6 +347,57 @@
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/meridian_ring.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "mount_screw_1",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 2835,
+      "faces": 5666,
+      "volume_mm3": 277.312,
+      "bounds_mm": [
+        [
+          -88.5482,
+          -88.5482,
+          1.692
+        ],
+        [
+          -77.8482,
+          -77.8482,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "modern/print/mount_screw_1.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "mount_screw_2",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 2835,
+      "faces": 5666,
+      "volume_mm3": 277.312,
+      "bounds_mm": [
+        [
+          77.8482,
+          -88.5482,
+          1.692
+        ],
+        [
+          88.5482,
+          -77.8482,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "modern/print/mount_screw_2.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -270,9 +406,9 @@
       "part": "protractor_plate",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 13166,
-      "faces": 26328,
-      "volume_mm3": 64277.364,
+      "vertices": 13252,
+      "faces": 26500,
+      "volume_mm3": 59700.383,
       "bounds_mm": [
         [
           -114.85,
@@ -282,10 +418,11 @@
         [
           114.85,
           114.85,
-          11.12
+          10.9
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/protractor_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -294,22 +431,23 @@
       "part": "rotating_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 1040,
-      "faces": 2092,
-      "volume_mm3": 13439.797,
+      "vertices": 2481,
+      "faces": 4978,
+      "volume_mm3": 13425.34,
       "bounds_mm": [
         [
           -115.0,
           -115.0,
-          11.12
+          10.9
         ],
         [
           115.0,
           115.0,
-          14.24
+          14.02
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/rotating_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -318,22 +456,48 @@
       "part": "quadrant_ring",
       "watertight": true,
       "winding_consistent": true,
-      "vertices": 380,
-      "faces": 760,
-      "volume_mm3": 816.895,
+      "vertices": 400,
+      "faces": 796,
+      "volume_mm3": 810.913,
       "bounds_mm": [
         [
           -0.7,
           -0.7,
-          14.24
+          15.22
         ],
         [
           110.0,
           110.0,
-          15.44
+          16.42
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/quadrant_ring.stl",
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "central_retainer",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1783,
+      "faces": 3562,
+      "volume_mm3": 221.751,
+      "bounds_mm": [
+        [
+          -5.35,
+          -5.35,
+          10.592
+        ],
+        [
+          5.35,
+          5.35,
+          18.77
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "print_file": "modern/print/central_retainer.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -344,20 +508,21 @@
       "winding_consistent": true,
       "vertices": 16,
       "faces": 28,
-      "volume_mm3": 1140.467,
+      "volume_mm3": 1133.693,
       "bounds_mm": [
         [
-          -103.697,
+          -103.397,
           39.66,
-          15.44
+          14.02
         ],
         [
-          103.697,
+          103.397,
           44.34,
-          16.64
+          15.22
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/latitude_slider.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -373,15 +538,16 @@
         [
           34.2,
           0.0,
-          16.64
+          16.42
         ],
         [
           35.8,
           106.391,
-          17.84
+          17.62
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/angle_ruler.stl",
       "openscad_log": [
         "   Facets:          6"
       ]
@@ -392,20 +558,21 @@
       "winding_consistent": true,
       "vertices": 1440,
       "faces": 2876,
-      "volume_mm3": 918.994,
+      "volume_mm3": 765.83,
       "bounds_mm": [
         [
-          -84.1944,
-          -77.1944,
-          17.84
+          -84.3944,
+          -77.3944,
+          17.62
         ],
         [
-          70.1944,
-          77.1944,
-          19.04
+          70.3944,
+          77.3944,
+          18.42
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/curved_ruler_1.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -416,20 +583,21 @@
       "winding_consistent": true,
       "vertices": 1440,
       "faces": 2876,
-      "volume_mm3": 918.994,
+      "volume_mm3": 765.83,
       "bounds_mm": [
         [
-          -70.1944,
-          -77.1944,
-          19.04
+          -70.3944,
+          -77.3944,
+          18.42
         ],
         [
-          84.1944,
-          77.1944,
-          20.24
+          84.3944,
+          77.3944,
+          19.22
         ]
       ],
       "removed_micro_bodies": 0,
+      "print_file": "modern/print/curved_ruler_2.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
