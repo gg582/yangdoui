@@ -42,10 +42,11 @@ try {
       recordVideo: { dir: temporary, size: { width: 1280, height: 720 } },
     });
     const page = await context.newPage();
+    page.on('pageerror', (error) => console.error(error));
     await page.goto(`http://127.0.0.1:${port}/yangdoui/demo.html?angle=${angle}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.demoReady, { timeout: 30000 });
-    await page.waitForFunction(() => window.demoComplete, { timeout: 30000 });
-    await page.screenshot({ path: path.join(output, `tpu_arc_${angle}.jpg`), type: 'jpeg', quality: 90 });
+    await page.waitForFunction(() => window.posterReady, { timeout: 30000 });
+    await page.waitForFunction(() => window.demoComplete, { timeout: 90000 });
     const video = page.video();
     await context.close();
     const webm = await video.path();
@@ -56,6 +57,10 @@ try {
       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', destination,
     ], { stdio: 'inherit' });
     if (converted.status !== 0) throw new Error(`ffmpeg failed for ${angle} degrees`);
+    spawnSync('ffmpeg', [
+      '-y', '-loglevel', 'error', '-ss', '8', '-i', destination,
+      '-frames:v', '1', '-q:v', '2', path.join(output, `tpu_arc_${angle}.jpg`),
+    ], { stdio: 'inherit' });
     console.log(`Rendered ${angle} degree demonstration`);
   }
 } finally {

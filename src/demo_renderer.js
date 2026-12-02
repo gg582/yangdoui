@@ -104,29 +104,77 @@ for (let i = 0; i <= 60; i += 1) {
 }
 guides.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(wedgePoints), guideMaterial));
 
+const endpointMaterial = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 });
+for (const a of [-theta / 2, theta / 2]) {
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 12), endpointMaterial);
+  marker.position.set(radius * Math.sin(a), radius * Math.cos(a), 20.5);
+  model.add(marker);
+}
+
+const shots = [
+  {
+    index: 'VIEW 1 / 4', title: '전체 · 자를 외륜 위에 놓기',
+    description: 'TPU 자의 중심선이 외륜 중심선에 오도록 맞춥니다.',
+    position: [240, 370, 340], target: [0, 5, 0], fov: 34, up: [0, 1, 0],
+  },
+  {
+    index: 'VIEW 2 / 4', title: '정면 상단 · 각도와 두 끝점',
+    description: `두 흰색 끝점이 ${angle}°를 이루는지 위에서 확인합니다.`,
+    position: [0, 620, 0.01], target: [0, 0, 0], fov: 34, up: [0, 0, -1],
+  },
+  {
+    index: 'VIEW 3 / 4', title: '눈금 확대 · 끝점을 도 눈금에 맞추기',
+    description: `자의 끝이 ${angle}° 눈금과 방사형 지시선에 맞는지 봅니다.`,
+    position: [110, 185, 95], target: [radius * Math.sin(theta / 2), 20, -radius * Math.cos(theta / 2)], fov: 25, up: [0, 1, 0],
+  },
+  {
+    index: 'VIEW 4 / 4', title: '측면 · 자를 눈금면에 밀착',
+    description: '자가 뜨지 않게 눌러 밀착하고 남은 자는 접선 방향으로 둡니다.',
+    position: [300, 95, 220], target: [0, 15, -40], fov: 38, up: [0, 1, 0],
+  },
+];
+let activeShot = -1;
+function setShot(index) {
+  if (index === activeShot) return;
+  activeShot = index;
+  const shot = shots[index];
+  camera.position.set(...shot.position);
+  camera.up.set(...shot.up);
+  camera.fov = shot.fov;
+  camera.lookAt(...shot.target);
+  camera.updateProjectionMatrix();
+  document.querySelector('#shot-index').textContent = shot.index;
+  document.querySelector('#shot-title').textContent = shot.title;
+  document.querySelector('#shot-description').textContent = shot.description;
+}
+
 document.querySelector('#title').textContent = `TPU 자 · ${angle}°`;
 document.querySelector('#formula-result').textContent = `사용 ${arcLength.toFixed(1)} mm / 전체 480 mm`;
 let started;
 let lastBend = -1;
 window.demoReady = false;
+window.posterReady = false;
 window.demoComplete = false;
 
 function animate(now) {
   if (!started) started = now;
   const elapsed = now - started;
-  const linear = THREE.MathUtils.clamp((elapsed - 1000) / 3500, 0, 1);
+  setShot(Math.min(3, Math.floor(elapsed / 3000)));
+  const linear = THREE.MathUtils.clamp((elapsed - 1000) / 5000, 0, 1);
   const bend = linear * linear * (3 - 2 * linear);
-  if (Math.abs(bend - lastBend) > 0.001 || bend === 1) {
+  if (Math.abs(bend - lastBend) > 0.001 || (bend === 1 && lastBend !== 1)) {
     lastBend = bend;
     tpuMesh.geometry.dispose();
     tpuMesh.geometry = new THREE.TubeGeometry(new FlexibleArc(bend), 240, 1, 8, false);
   }
   guideMaterial.opacity = THREE.MathUtils.clamp((bend - 0.82) / 0.18, 0, 1);
+  endpointMaterial.opacity = guideMaterial.opacity;
   document.querySelector('#angle-readout').textContent = `${(angle * bend).toFixed(1)}°`;
   document.querySelector('#length-readout').textContent = `사용 호 ${(arcLength * bend).toFixed(1)} mm`;
-  document.querySelector('#progress').style.width = `${Math.min(100, elapsed / 7500 * 100)}%`;
+  document.querySelector('#progress').style.width = `${Math.min(100, elapsed / 12000 * 100)}%`;
   renderer.render(scene, camera);
-  if (elapsed >= 7500) window.demoComplete = true;
+  if (elapsed >= 7000) window.posterReady = true;
+  if (elapsed >= 12000) window.demoComplete = true;
   requestAnimationFrame(animate);
 }
 

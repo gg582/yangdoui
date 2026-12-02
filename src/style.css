@@ -159,9 +159,17 @@ h2 { font-family: 'Noto Serif CJK KR', serif; font-size: clamp(30px, 3vw, 47px);
 .demo-section { padding: 90px 4vw; display: grid; grid-template-columns: 1.45fr 1fr; gap: 6vw; background: var(--dark); color: var(--white); }
 .demo-media { min-width: 0; align-self: center; }
 .demo-media video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #171814; border: 1px solid #484942; }
+#tpu-demo:fullscreen { width: 100vw; height: 100vh; object-fit: contain; background: #171814; }
 .demo-tabs { display: flex; margin-top: 14px; gap: 8px; }
 .demo-tab { min-width: 82px; padding: 12px 18px; border: 1px solid #55564f; background: transparent; color: #b7b6ad; font: 15px ui-monospace, monospace; }
 .demo-tab:hover, .demo-tab.active { background: var(--orange); border-color: var(--orange); color: white; }
+.demo-view-buttons { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
+.demo-view-buttons button { border: 1px solid #484942; border-right: 0; background: transparent; color: #92938a; padding: 11px 6px; font-size: 10px; }
+.demo-view-buttons button:last-child { border-right: 1px solid #484942; }
+.demo-view-buttons button.active { color: #f0be76; background: #34352f; }
+.demo-tools { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.demo-tools button { flex: 1; border: 0; background: transparent; color: #d0cec4; padding: 10px; font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
+.demo-tools button:hover { color: var(--orange); }
 .demo-copy { align-self: center; }
 .demo-copy .section-number { color: #92938a; }
 .demo-copy > p:not(.section-number):not(.demo-formula):not(.simulation-note) { color: #aaa99f; font-size: 13px; line-height: 1.9; word-break: keep-all; }

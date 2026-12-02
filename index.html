@@ -136,18 +136,28 @@
             <button class="demo-tab" data-angle="60" aria-pressed="false">60°</button>
             <button class="demo-tab" data-angle="90" aria-pressed="false">90°</button>
           </div>
+          <div class="demo-view-buttons" role="group" aria-label="시연 화각 선택">
+            <button class="active" data-demo-time="0">01 전체</button>
+            <button data-demo-time="5.5">02 정면 상단</button>
+            <button data-demo-time="8.5">03 눈금 확대</button>
+            <button data-demo-time="11.5">04 측면</button>
+          </div>
+          <div class="demo-tools">
+            <button id="demo-speed" aria-pressed="false">0.5× 느리게</button>
+            <button id="demo-fullscreen">전체 화면으로 크게 보기</button>
+          </div>
         </div>
         <div class="demo-copy">
           <p class="section-number">04 / BENDING DEMONSTRATION</p>
           <h2 id="demo-title">TPU 자를<br />측정 호에 맞춘다.</h2>
-          <p>완성형 조립만으로는 알기 어려운 가변 곡률을 30°·60°·90° 영상으로 확인한다. 양호선을 외륜 위에 얹고 양끝을 잡아 원하는 각도의 호에 맞춘 뒤 교차점을 읽는다.</p>
+          <p>전체, 정면 상단, 눈금 끝점 확대, 측면의 네 화각으로 확인한다. 흰색 끝점이 목표 각도와 방사형 지시선에 닿는지 보고, 자의 중심선이 외륜에서 뜨지 않도록 밀착한다.</p>
           <dl class="demo-readout">
             <div><dt>외륜 반지름</dt><dd>120 mm</dd></div>
             <div><dt>선택 각도</dt><dd id="demo-angle">30°</dd></div>
             <div><dt>사용 호 길이</dt><dd id="demo-length">62.8 mm</dd></div>
             <div><dt>TPU 전체 길이</dt><dd>480 mm</dd></div>
           </dl>
-          <p class="demo-formula">L = Rθ · 나머지 길이는 호의 양쪽 접선 방향으로 남긴다.</p>
+          <p class="demo-formula">L = Rθ · 길이는 화면 픽셀이 아니라 반지름과 각도로 계산한다.</p>
           <p class="simulation-note">3D 시뮬레이션 · 실물 촬영이 아님</p>
         </div>
       </section>

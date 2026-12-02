@@ -354,6 +354,37 @@ function bindInterface() {
     });
   });
 
+  $$('[data-demo-time]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const video = $('#tpu-demo');
+      video.currentTime = Number(button.dataset.demoTime);
+      video.play().catch(() => {});
+      $$('[data-demo-time]').forEach((item) => item.classList.toggle('active', item === button));
+    });
+  });
+  $('#tpu-demo').addEventListener('timeupdate', (event) => {
+    const time = event.target.currentTime;
+    const shot = time >= 11.5 ? '11.5' : time >= 8.5 ? '8.5' : time >= 5.5 ? '5.5' : '0';
+    $$('[data-demo-time]').forEach((item) => item.classList.toggle('active', item.dataset.demoTime === shot));
+  });
+  $('#demo-speed').addEventListener('click', () => {
+    const video = $('#tpu-demo');
+    const slow = video.playbackRate === 1;
+    video.playbackRate = slow ? 0.5 : 1;
+    $('#demo-speed').textContent = slow ? '1× 원래 속도' : '0.5× 느리게';
+    $('#demo-speed').setAttribute('aria-pressed', String(slow));
+  });
+  $('#demo-fullscreen').addEventListener('click', async () => {
+    const video = $('#tpu-demo');
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (video.requestFullscreen) {
+      await video.requestFullscreen();
+    } else if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    }
+  });
+
   $$('.source-tab').forEach((button) => {
     button.addEventListener('click', () => {
       const page = button.dataset.page;
