@@ -1,0 +1,438 @@
+{
+  "original": [
+    {
+      "part": "base_plate",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 160,
+      "faces": 324,
+      "volume_mm3": 540693.305,
+      "bounds_mm": [
+        [
+          -130.0,
+          -130.0,
+          0.0
+        ],
+        [
+          130.0,
+          130.0,
+          8.0
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "meridian_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 7892,
+      "faces": 15792,
+      "volume_mm3": 16068.743,
+      "bounds_mm": [
+        [
+          -120.0,
+          -120.0,
+          8.0
+        ],
+        [
+          120.0,
+          120.0,
+          14.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "protractor_plate",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 10832,
+      "faces": 21660,
+      "volume_mm3": 64289.532,
+      "bounds_mm": [
+        [
+          -114.85,
+          0.0,
+          8.0
+        ],
+        [
+          114.85,
+          114.85,
+          11.12
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "rotating_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1040,
+      "faces": 2092,
+      "volume_mm3": 13439.797,
+      "bounds_mm": [
+        [
+          -115.0,
+          -115.0,
+          11.12
+        ],
+        [
+          115.0,
+          115.0,
+          14.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "quadrant_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 380,
+      "faces": 760,
+      "volume_mm3": 816.895,
+      "bounds_mm": [
+        [
+          -0.7,
+          -0.7,
+          14.24
+        ],
+        [
+          110.0,
+          110.0,
+          15.44
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "latitude_slider",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 16,
+      "faces": 28,
+      "volume_mm3": 1140.467,
+      "bounds_mm": [
+        [
+          -103.697,
+          39.66,
+          15.44
+        ],
+        [
+          103.697,
+          44.34,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "angle_ruler",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 8,
+      "faces": 12,
+      "volume_mm3": 204.271,
+      "bounds_mm": [
+        [
+          34.2,
+          0.0,
+          16.64
+        ],
+        [
+          35.8,
+          106.391,
+          17.84
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:          6"
+      ]
+    },
+    {
+      "part": "curved_ruler_1",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1440,
+      "faces": 2876,
+      "volume_mm3": 918.994,
+      "bounds_mm": [
+        [
+          -84.1944,
+          -77.1944,
+          17.84
+        ],
+        [
+          70.1944,
+          77.1944,
+          19.04
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:       2876"
+      ]
+    },
+    {
+      "part": "curved_ruler_2",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1440,
+      "faces": 2876,
+      "volume_mm3": 918.994,
+      "bounds_mm": [
+        [
+          -70.1944,
+          -77.1944,
+          19.04
+        ],
+        [
+          84.1944,
+          77.1944,
+          20.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:       2876"
+      ]
+    }
+  ],
+  "modern": [
+    {
+      "part": "base_plate",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 160,
+      "faces": 324,
+      "volume_mm3": 540693.305,
+      "bounds_mm": [
+        [
+          -130.0,
+          -130.0,
+          0.0
+        ],
+        [
+          130.0,
+          130.0,
+          8.0
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "meridian_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 13446,
+      "faces": 26900,
+      "volume_mm3": 16054.377,
+      "bounds_mm": [
+        [
+          -120.0,
+          -120.0,
+          8.0
+        ],
+        [
+          120.0,
+          120.0,
+          14.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "protractor_plate",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 13166,
+      "faces": 26328,
+      "volume_mm3": 64277.364,
+      "bounds_mm": [
+        [
+          -114.85,
+          0.0,
+          8.0
+        ],
+        [
+          114.85,
+          114.85,
+          11.12
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "rotating_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1040,
+      "faces": 2092,
+      "volume_mm3": 13439.797,
+      "bounds_mm": [
+        [
+          -115.0,
+          -115.0,
+          11.12
+        ],
+        [
+          115.0,
+          115.0,
+          14.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "quadrant_ring",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 380,
+      "faces": 760,
+      "volume_mm3": 816.895,
+      "bounds_mm": [
+        [
+          -0.7,
+          -0.7,
+          14.24
+        ],
+        [
+          110.0,
+          110.0,
+          15.44
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "latitude_slider",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 16,
+      "faces": 28,
+      "volume_mm3": 1140.467,
+      "bounds_mm": [
+        [
+          -103.697,
+          39.66,
+          15.44
+        ],
+        [
+          103.697,
+          44.34,
+          16.64
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Volumes:         2"
+      ]
+    },
+    {
+      "part": "angle_ruler",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 8,
+      "faces": 12,
+      "volume_mm3": 204.271,
+      "bounds_mm": [
+        [
+          34.2,
+          0.0,
+          16.64
+        ],
+        [
+          35.8,
+          106.391,
+          17.84
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:          6"
+      ]
+    },
+    {
+      "part": "curved_ruler_1",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1440,
+      "faces": 2876,
+      "volume_mm3": 918.994,
+      "bounds_mm": [
+        [
+          -84.1944,
+          -77.1944,
+          17.84
+        ],
+        [
+          70.1944,
+          77.1944,
+          19.04
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:       2876"
+      ]
+    },
+    {
+      "part": "curved_ruler_2",
+      "watertight": true,
+      "winding_consistent": true,
+      "vertices": 1440,
+      "faces": 2876,
+      "volume_mm3": 918.994,
+      "bounds_mm": [
+        [
+          -70.1944,
+          -77.1944,
+          19.04
+        ],
+        [
+          84.1944,
+          77.1944,
+          20.24
+        ]
+      ],
+      "removed_micro_bodies": 0,
+      "openscad_log": [
+        "   Facets:       2876"
+      ]
+    }
+  ]
+}

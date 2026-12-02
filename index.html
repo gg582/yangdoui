@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="양도의의 눈금과 조립 구조를 살피는 3D 기계식 계산기 아틀라스" />
+    <title>양도의 — 기계식 구면삼각 계산기</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22none%22 stroke=%22%23e05732%22 stroke-width=%228%22/><path d=%22M8 50h84M50 8v84%22 stroke=%22%23242320%22 stroke-width=%224%22/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="양도의 첫 화면">量度儀 <span>/</span> YANGDOUI</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#instrument">계산기</a>
+        <a href="#assembly">조립</a>
+        <a href="#source">원전</a>
+      </nav>
+      <a class="header-download" href="/models/yangdoui_modern.stl" download>STL 받기 <span>↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> MECHANICAL COMPUTATION · 360 DIVISIONS</p>
+          <h1 id="hero-title">양도의</h1>
+          <p class="hero-subtitle">눈금과 지시선으로 계산하는<br />구면삼각 기계.</p>
+        </div>
+        <div class="hero-note">
+          <p>전원도 저장 장치도 없다. 회전하는 두 개의 환, 정현비례척, 가변 곡선 자가 각과 호를 물리적인 상태로 바꾼다.</p>
+          <div class="hero-specs">
+            <span>Ø 240 <small>mm</small></span>
+            <span>9 <small>PARTS</small></span>
+            <span>2 <small>SCALES</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="instrument-section" id="instrument" aria-label="양도의 3D 모델">
+        <div class="viewer-shell">
+          <div class="viewer-toolbar">
+            <div class="segmented" role="group" aria-label="모델 표기 선택">
+              <button class="variant-button active" data-variant="modern" aria-pressed="true">현대 각도</button>
+              <button class="variant-button" data-variant="original" aria-pressed="false">원전 눈금</button>
+            </div>
+            <div class="viewer-actions">
+              <button id="explode-button" class="icon-button" aria-pressed="false" title="분해 모습">분해</button>
+              <button id="reset-camera" class="icon-button" title="시점 초기화">시점 ↺</button>
+              <button id="download-current" class="solid-button">STL <span>↓</span></button>
+            </div>
+          </div>
+          <div id="viewer" tabindex="0" aria-label="마우스로 회전하고 확대할 수 있는 양도의 3D 모델">
+            <div id="loading" class="loading"><span></span><p>기하 구조를 불러오는 중</p></div>
+            <div class="axis-key" aria-hidden="true"><i></i><span>ZENITH / 天頂</span></div>
+            <div class="model-caption"><span id="model-index">MODEL 01</span><span id="model-scale">CONTINUOUS DEGREES · 0—360°</span></div>
+          </div>
+          <div class="viewer-footer">
+            <p><span class="orange">●</span> 드래그 회전 · 휠 확대 · Shift+드래그 이동</p>
+            <p id="mesh-status">9 COMPONENTS / MM</p>
+          </div>
+        </div>
+        <aside class="model-info">
+          <p class="section-number">01 / WORKING PRINCIPLE</p>
+          <h2>각도를 읽는 일이<br />곧 계산이다.</h2>
+          <p class="body-copy">자오규는 기준 원을, 유권은 회전 기준을 만든다. 천정수선과 지평경선이 교차하는 위치에서 분위선과 양각직선을 움직여 미지의 각이나 호를 읽는다.</p>
+          <dl class="parts-list">
+            <div><dt>子午規</dt><dd>고정 외륜과 기준 눈금</dd></div>
+            <div><dt>游圈</dt><dd>내륜·십자 지시선의 회전</dd></div>
+            <div><dt>量度版</dt><dd>반원 눈금과 정현비례척</dd></div>
+            <div><dt>量弧綫</dt><dd>구면의 호를 맞추는 가변 곡선 자</dd></div>
+          </dl>
+          <button id="open-calculator" class="text-link">각도 환산기 열기 <span>→</span></button>
+        </aside>
+      </section>
+
+      <section class="scale-section" aria-labelledby="scale-title">
+        <div class="section-heading">
+          <p class="section-number">02 / TWO READING SYSTEMS</p>
+          <h2 id="scale-title">같은 기하,<br />다른 각도 표기.</h2>
+          <p>두 STL의 치수와 조립 구조는 같다. 달라지는 것은 눈금 숫자를 배열하고 읽는 방식뿐이다.</p>
+        </div>
+        <div class="scale-comparison">
+          <article>
+            <div class="scale-diagram original-dial" aria-hidden="true"><span>九十</span><b>〇</b><b>〇</b><i>九十</i></div>
+            <p class="tag">ORIGINAL</p>
+            <h3>사분원마다 0—90</h3>
+            <p>외륜은 네 사분원에서 0–90도를 반복한다. 반원 양도판은 양끝 0, 중앙 90으로 읽는다. 도수는 한자로 새긴다.</p>
+          </article>
+          <article>
+            <div class="scale-diagram modern-dial" aria-hidden="true"><span>90°</span><b>180°</b><b>0°</b><i>270°</i></div>
+            <p class="tag orange">MODERN</p>
+            <h3>연속된 0—360°</h3>
+            <p>외륜은 반시계 방향으로 0–360°를, 양도판은 0–180°를 표시한다. 정현비례척과 실제 눈금 간격은 원전 모델과 같다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="assembly-section" id="assembly" aria-labelledby="assembly-title">
+        <div class="assembly-header">
+          <div>
+            <p class="section-number">03 / ASSEMBLY SEQUENCE</p>
+            <h2 id="assembly-title">아래에서 위로,<br />기준에서 지시선으로.</h2>
+          </div>
+          <div class="assembly-controls">
+            <button id="previous-step" aria-label="이전 조립 단계">←</button>
+            <button id="play-assembly" class="play-button" aria-label="조립 자동 재생">▶ <span>조립 재생</span></button>
+            <button id="next-step" aria-label="다음 조립 단계">→</button>
+          </div>
+        </div>
+        <div class="assembly-workbench">
+          <div class="step-visual">
+            <div class="step-counter"><span id="step-current">01</span><small>/ 08</small></div>
+            <div id="step-icon" class="step-icon" aria-hidden="true"></div>
+            <input id="assembly-range" type="range" min="1" max="8" value="8" aria-label="조립 단계" />
+            <div class="range-labels"><span>BASE</span><span>COMPLETE</span></div>
+          </div>
+          <div class="step-copy" aria-live="polite">
+            <p id="step-kicker" class="tag orange">STEP 08 · FLEXIBLE ARCS</p>
+            <h3 id="step-title">가변 곡선 자를 놓는다</h3>
+            <p id="step-description">양호선 두 개를 필요한 호의 곡률로 휘어 서로 교차시킨다. 원형은 보관 형태일 뿐, 사용할 때는 측정할 구면 호에 맞춰 형태를 바꾼다.</p>
+            <div class="step-meta"><span id="step-parts">量弧綫 ×2</span><span id="step-action">측정 호에 맞춰 가변</span></div>
+            <button id="view-current-step" class="text-link">3D에서 이 단계 보기 <span>↗</span></button>
+          </div>
+        </div>
+        <div id="step-dots" class="step-dots" aria-label="조립 단계 목록"></div>
+      </section>
+
+      <section class="source-section" id="source" aria-labelledby="source-title">
+        <div class="source-copy">
+          <p class="section-number">04 / SOURCE DRAWINGS</p>
+          <h2 id="source-title">도판에서<br />부품으로.</h2>
+          <p>『양도의도설(量度儀圖說)』 제작 대목의 도판과 본문을 대조했다. 절대 지름은 제시되지 않아 240mm로 정했고, 원전의 분(分) 치수는 영조척 31.2cm로 환산했다. 받침판 두께와 인쇄 여유는 재현을 위해 정한 값이다.</p>
+          <div class="source-tabs" role="tablist" aria-label="원전 페이지 선택">
+            <button class="source-tab active" data-page="9" role="tab" aria-selected="true">외륜</button>
+            <button class="source-tab" data-page="11" role="tab" aria-selected="false">지시선</button>
+            <button class="source-tab" data-page="12" role="tab" aria-selected="false">양도판</button>
+            <button class="source-tab" data-page="13" role="tab" aria-selected="false">조립도</button>
+            <button class="source-tab" data-page="14" role="tab" aria-selected="false">곡선 자</button>
+          </div>
+          <p id="source-caption" class="source-caption">PDF 9쪽 · 자오규 외륜과 사분원 눈금</p>
+        </div>
+        <figure class="source-figure">
+          <img id="source-image" src="/reference/page_009.jpg" alt="양도의도설 9쪽 자오규 외륜 도판" />
+          <figcaption><span>量度儀圖說</span><a id="source-full" href="/reference/page_009.jpg" target="_blank">원본 크기 ↗</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="downloads-section" aria-labelledby="downloads-title">
+        <div>
+          <p class="section-number">05 / PRINT FILES</p>
+          <h2 id="downloads-title">출력하고, 조립하고,<br />계산하기.</h2>
+        </div>
+        <div class="download-list">
+          <a href="/models/yangdoui_modern.stl" download><span><small>STL · MODERN ANGLES</small>현대 각도 완성 모델</span><b>↓</b></a>
+          <a href="/models/yangdoui_original.stl" download><span><small>STL · ORIGINAL SCALE</small>원전 눈금 완성 모델</span><b>↓</b></a>
+          <button id="download-parts"><span><small>STL · 9 COMPONENTS</small>부품별 출력 파일</span><b>↓</b></button>
+        </div>
+        <p class="print-note">완성 STL은 조립 상태 확인용이다. 실제 출력은 부품별 STL을 슬라이서에서 평면에 배치한다. 대권의 하반주 고정 못 구멍은 Ø2.4mm다. 곡선 자는 유연한 얇은 동선을 대신 사용할 수 있다.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wordmark">量度儀 <span>/</span> YANGDOUI</div>
+      <p>TEXT: 南元裳 撰 · 李尙爀 訂<br />DIGITAL RECONSTRUCTION / MILLIMETRE</p>
+      <a href="#top">맨 위로 ↑</a>
+    </footer>
+
+    <dialog id="calculator-dialog">
+      <button id="close-calculator" class="dialog-close" aria-label="환산기 닫기">×</button>
+      <p class="section-number">ANGLE CONVERTER</p>
+      <h2>각도 읽기</h2>
+      <label for="angle-input">현대 각도 <span>0—360°</span></label>
+      <div class="angle-input-row"><input id="angle-input" type="number" min="0" max="360" step="0.1" value="67.5" /><span>°</span></div>
+      <input id="angle-range" type="range" min="0" max="360" step="0.1" value="67.5" aria-label="각도 선택" />
+      <div class="conversion-results">
+        <div><small>원전 사분원 눈금</small><strong id="original-result">22° 30′</strong></div>
+        <div><small>라디안</small><strong id="radian-result">1.178097 rad</strong></div>
+        <div><small>정현 · sin θ</small><strong id="sine-result">0.923880</strong></div>
+        <div><small>사분원 위치</small><strong id="quadrant-result">Q1 · 0—90°</strong></div>
+      </div>
+      <p>원전 외륜에서는 현재 사분원의 기준 방향과 0–90 눈금을 함께 읽는다. 정현비례척의 상대 위치는 반지름 × sin θ로 확인할 수 있다.</p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

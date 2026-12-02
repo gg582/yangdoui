@@ -1,0 +1,128 @@
+{
+  "unit": "mm",
+  "diameter": 240,
+  "variants": {
+    "original": {
+      "label": "원전 눈금",
+      "meridianScale": "각 사분원 0–90도 반복, 한자 도수",
+      "protractorScale": "0–90–0도, 정현비례척",
+      "complete": "yangdoui_original.stl"
+    },
+    "modern": {
+      "label": "현대 각도",
+      "meridianScale": "반시계 방향 연속 0–360°",
+      "protractorScale": "0–180°, 동일한 정현비례척",
+      "complete": "yangdoui_modern.stl"
+    }
+  },
+  "parts": [
+    {
+      "id": "base_plate",
+      "name": "Base plate",
+      "step": 1,
+      "color": "#302e2a",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "file": "original/parts/base_plate.stl"
+    },
+    {
+      "id": "meridian_ring",
+      "name": "Meridian ring",
+      "step": 2,
+      "color": "#b87333",
+      "explode": [
+        0,
+        0,
+        18
+      ],
+      "file": "original/parts/meridian_ring.stl"
+    },
+    {
+      "id": "protractor_plate",
+      "name": "Protractor plate",
+      "step": 3,
+      "color": "#d3a85e",
+      "explode": [
+        0,
+        12,
+        38
+      ],
+      "file": "original/parts/protractor_plate.stl"
+    },
+    {
+      "id": "rotating_ring",
+      "name": "Rotating ring and cross wires",
+      "step": 4,
+      "color": "#b55c35",
+      "explode": [
+        0,
+        0,
+        60
+      ],
+      "file": "original/parts/rotating_ring.stl"
+    },
+    {
+      "id": "quadrant_ring",
+      "name": "Ninety-degree quadrant",
+      "step": 5,
+      "color": "#e1bf79",
+      "explode": [
+        0,
+        0,
+        82
+      ],
+      "file": "original/parts/quadrant_ring.stl"
+    },
+    {
+      "id": "latitude_slider",
+      "name": "Latitude slider",
+      "step": 6,
+      "color": "#eee0b5",
+      "explode": [
+        0,
+        0,
+        102
+      ],
+      "file": "original/parts/latitude_slider.stl"
+    },
+    {
+      "id": "angle_ruler",
+      "name": "Straight angle ruler",
+      "step": 7,
+      "color": "#d6673c",
+      "explode": [
+        0,
+        0,
+        122
+      ],
+      "file": "original/parts/angle_ruler.stl"
+    },
+    {
+      "id": "curved_ruler_1",
+      "name": "Flexible arc ruler A",
+      "step": 8,
+      "color": "#d7c295",
+      "explode": [
+        0,
+        0,
+        142
+      ],
+      "file": "original/parts/curved_ruler_1.stl"
+    },
+    {
+      "id": "curved_ruler_2",
+      "name": "Flexible arc ruler B",
+      "step": 8,
+      "color": "#9e7b50",
+      "explode": [
+        0,
+        0,
+        162
+      ],
+      "file": "original/parts/curved_ruler_2.stl"
+    }
+  ]
+}
