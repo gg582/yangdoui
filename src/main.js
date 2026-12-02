@@ -4,6 +4,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+const BASE_URL = import.meta.env.BASE_URL;
 
 const steps = [
   {
@@ -168,7 +169,7 @@ async function loadVariant(variant) {
   try {
     const loader = new STLLoader();
     const geometries = await Promise.all(
-      manifest.parts.map((part) => loader.loadAsync(`/models/${variant}/parts/${part.id}.stl`)),
+      manifest.parts.map((part) => loader.loadAsync(`${BASE_URL}models/${variant}/parts/${part.id}.stl`)),
     );
     geometries.forEach((geometry, index) => {
       const data = manifest.parts[index];
@@ -311,13 +312,13 @@ function bindInterface() {
   });
   $('#download-current').addEventListener('click', () => {
     const anchor = document.createElement('a');
-    anchor.href = `/models/yangdoui_${currentVariant}.stl`;
+    anchor.href = `${BASE_URL}models/yangdoui_${currentVariant}.stl`;
     anchor.download = `yangdoui_${currentVariant}.stl`;
     anchor.click();
   });
   $('#download-parts').addEventListener('click', () => {
     const anchor = document.createElement('a');
-    anchor.href = '/models/yangdoui_parts.zip';
+    anchor.href = `${BASE_URL}models/yangdoui_parts.zip`;
     anchor.download = 'yangdoui_parts.zip';
     anchor.click();
   });
@@ -335,7 +336,7 @@ function bindInterface() {
   $$('.source-tab').forEach((button) => {
     button.addEventListener('click', () => {
       const page = button.dataset.page;
-      const path = `/reference/page_${page.padStart(3, '0')}.jpg`;
+      const path = `${BASE_URL}reference/page_${page.padStart(3, '0')}.jpg`;
       $$('.source-tab').forEach((item) => {
         const active = item === button;
         item.classList.toggle('active', active);
@@ -363,7 +364,7 @@ async function start() {
   bindInterface();
   initViewer();
   try {
-    manifest = await fetch('/models/manifest.json').then((response) => {
+    manifest = await fetch(`${BASE_URL}models/manifest.json`).then((response) => {
       if (!response.ok) throw new Error('Model manifest not found');
       return response.json();
     });

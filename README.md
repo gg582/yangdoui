@@ -2,6 +2,12 @@
 
 『양도의도설(量度儀圖說)』의 제작 도판을 바탕으로 만든 3D 복원과 조립 웹앱입니다. 양도의를 전원 없이 눈금·회전 환·지시선·가변 곡선 자로 각과 호를 환산하는 기계식 계산기로 다룹니다.
 
+## 공개 웹앱
+
+https://gg582.github.io/yangdoui/
+
+`main` 브랜치에 푸시하면 `.github/workflows/deploy-pages.yml`이 Vite 프로덕션 빌드를 GitHub Pages에 배포합니다. 모든 자산은 `/yangdoui/` 기준으로 연결됩니다.
+
 ## 실행
 
 Node.js 20.19 이상 또는 22.12 이상이 필요합니다.
@@ -11,7 +17,7 @@ npm install
 npm run dev
 ```
 
-터미널에 표시된 로컬 주소를 엽니다. Three.js와 STL, 원전 도판은 모두 저장소 안에서 제공되며 실행 중 외부 API를 사용하지 않습니다.
+`http://127.0.0.1:5173/yangdoui/`를 엽니다. 포트가 이미 사용 중이면 터미널에 표시된 포트를 사용합니다. Three.js와 STL, 원전 도판은 모두 저장소 안에서 제공되며 실행 중 외부 API를 사용하지 않습니다.
 
 ```bash
 npm run build
