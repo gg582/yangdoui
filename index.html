@@ -14,6 +14,7 @@
       <nav aria-label="주요 메뉴">
         <a href="#instrument">계산기</a>
         <a href="#assembly">조립</a>
+        <a href="#demo">TPU 시연</a>
         <a href="#source">원전</a>
       </nav>
       <a class="header-download" href="%BASE_URL%models/yangdoui_modern.stl" download>STL 받기 <span>↘</span></a>
@@ -125,9 +126,35 @@
         <div id="step-dots" class="step-dots" aria-label="조립 단계 목록"></div>
       </section>
 
+      <section class="demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="demo-media">
+          <video id="tpu-demo" controls loop muted playsinline preload="metadata" poster="%BASE_URL%media/tpu_arc_30.jpg">
+            <source src="%BASE_URL%media/tpu_arc_30.mp4" type="video/mp4" />
+          </video>
+          <div class="demo-tabs" role="group" aria-label="TPU 곡선 자 시연 각도">
+            <button class="demo-tab active" data-angle="30" aria-pressed="true">30°</button>
+            <button class="demo-tab" data-angle="60" aria-pressed="false">60°</button>
+            <button class="demo-tab" data-angle="90" aria-pressed="false">90°</button>
+          </div>
+        </div>
+        <div class="demo-copy">
+          <p class="section-number">04 / BENDING DEMONSTRATION</p>
+          <h2 id="demo-title">TPU 자를<br />측정 호에 맞춘다.</h2>
+          <p>완성형 조립만으로는 알기 어려운 가변 곡률을 30°·60°·90° 영상으로 확인한다. 양호선을 외륜 위에 얹고 양끝을 잡아 원하는 각도의 호에 맞춘 뒤 교차점을 읽는다.</p>
+          <dl class="demo-readout">
+            <div><dt>외륜 반지름</dt><dd>120 mm</dd></div>
+            <div><dt>선택 각도</dt><dd id="demo-angle">30°</dd></div>
+            <div><dt>사용 호 길이</dt><dd id="demo-length">62.8 mm</dd></div>
+            <div><dt>TPU 전체 길이</dt><dd>480 mm</dd></div>
+          </dl>
+          <p class="demo-formula">L = Rθ · 나머지 길이는 호의 양쪽 접선 방향으로 남긴다.</p>
+          <p class="simulation-note">3D 시뮬레이션 · 실물 촬영이 아님</p>
+        </div>
+      </section>
+
       <section class="source-section" id="source" aria-labelledby="source-title">
         <div class="source-copy">
-          <p class="section-number">04 / SOURCE DRAWINGS</p>
+          <p class="section-number">05 / SOURCE DRAWINGS</p>
           <h2 id="source-title">도판에서<br />부품으로.</h2>
           <p>『양도의도설(量度儀圖說)』 제작 대목의 도판과 본문을 대조했다. 절대 지름은 제시되지 않아 240mm로 정했고, 원전의 분(分) 치수는 영조척 31.2cm로 환산했다. 받침판 두께와 인쇄 여유는 재현을 위해 정한 값이다.</p>
           <div class="source-tabs" role="tablist" aria-label="원전 페이지 선택">
@@ -147,15 +174,16 @@
 
       <section class="downloads-section" aria-labelledby="downloads-title">
         <div>
-          <p class="section-number">05 / PRINT FILES</p>
+          <p class="section-number">06 / PRINT FILES</p>
           <h2 id="downloads-title">출력하고, 조립하고,<br />계산하기.</h2>
         </div>
         <div class="download-list">
-          <a href="%BASE_URL%models/yangdoui_modern.stl" download><span><small>STL · MODERN ANGLES</small>현대 각도 완성 모델</span><b>↓</b></a>
-          <a href="%BASE_URL%models/yangdoui_original.stl" download><span><small>STL · ORIGINAL SCALE</small>원전 눈금 완성 모델</span><b>↓</b></a>
-          <button id="download-parts"><span><small>STL · 12 PRINT-READY PARTS</small>부품별 출력 파일</span><b>↓</b></button>
+          <a href="%BASE_URL%models/yangdoui_modern.stl" download><span><small>STL · RIGID ASSEMBLY</small>현대 각도 경질 완성 모델</span><b>↓</b></a>
+          <a href="%BASE_URL%models/yangdoui_original.stl" download><span><small>STL · RIGID ASSEMBLY</small>원전 눈금 경질 완성 모델</span><b>↓</b></a>
+          <a href="%BASE_URL%models/yangdoui_tpu_arc_rulers.stl" download><span><small>STL · TPU 95A ONLY</small>TPU 곡선 자 2개</span><b>↓</b></a>
+          <button id="download-parts"><span><small>ZIP · RIGID + TPU + SPARES</small>재료별 부품과 축소 나사 세트</span><b>↓</b></button>
         </div>
-        <p class="print-note">완성 STL은 조립 상태 확인용이고, ZIP에는 출력 방향으로 배치한 부품이 들어 있다. 구조 부품은 PLA·PETG, 나사는 PETG, 휘는 곡선 자는 TPU 95A를 사용한다. 출력용 M4 나사산과 중심 고정축이 포함되며 금속 부품은 필요하지 않다.</p>
+        <p class="print-note">경질 완성 STL에는 TPU 자가 없다. ZIP의 rigid와 tpu는 재료를 나누어 출력하고, 100% 나사가 맞지 않으면 포함된 98.5%·97% 나사 세트를 선택한다. 구조 부품은 PLA·PETG, 나사는 PETG, 곡선 자는 TPU 95A를 사용한다.</p>
       </section>
     </main>
 

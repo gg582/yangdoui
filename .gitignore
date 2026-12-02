@@ -3,5 +3,6 @@ dist/
 .venv/
 /verification/
 /reference/
+/.demo-render/
 *.log
 .DS_Store

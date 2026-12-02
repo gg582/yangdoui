@@ -20,7 +20,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/base_plate.stl",
+      "print_file": "original/print/rigid/base_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -45,7 +45,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/meridian_ring.stl",
+      "print_file": "original/print/rigid/meridian_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -70,7 +70,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/mount_screw_1.stl",
+      "print_file": "original/print/rigid/mount_screw_1.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -95,7 +95,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/mount_screw_2.stl",
+      "print_file": "original/print/rigid/mount_screw_2.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -120,7 +120,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/protractor_plate.stl",
+      "print_file": "original/print/rigid/protractor_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -145,7 +145,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/rotating_ring.stl",
+      "print_file": "original/print/rigid/rotating_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -170,7 +170,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/quadrant_ring.stl",
+      "print_file": "original/print/rigid/quadrant_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -195,7 +195,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/central_retainer.stl",
+      "print_file": "original/print/rigid/central_retainer.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -220,7 +220,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/latitude_slider.stl",
+      "print_file": "original/print/rigid/latitude_slider.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -245,7 +245,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/angle_ruler.stl",
+      "print_file": "original/print/rigid/angle_ruler.stl",
       "openscad_log": [
         "   Facets:          6"
       ]
@@ -270,7 +270,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/curved_ruler_1.stl",
+      "print_file": "original/print/tpu/curved_ruler_1.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -295,7 +295,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "original/print/curved_ruler_2.stl",
+      "print_file": "original/print/tpu/curved_ruler_2.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -322,7 +322,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/base_plate.stl",
+      "print_file": "modern/print/rigid/base_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -347,7 +347,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/meridian_ring.stl",
+      "print_file": "modern/print/rigid/meridian_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -372,7 +372,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/mount_screw_1.stl",
+      "print_file": "modern/print/rigid/mount_screw_1.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -397,7 +397,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/mount_screw_2.stl",
+      "print_file": "modern/print/rigid/mount_screw_2.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -422,7 +422,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/protractor_plate.stl",
+      "print_file": "modern/print/rigid/protractor_plate.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -447,7 +447,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/rotating_ring.stl",
+      "print_file": "modern/print/rigid/rotating_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -472,7 +472,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/quadrant_ring.stl",
+      "print_file": "modern/print/rigid/quadrant_ring.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -497,7 +497,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/central_retainer.stl",
+      "print_file": "modern/print/rigid/central_retainer.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -522,7 +522,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/latitude_slider.stl",
+      "print_file": "modern/print/rigid/latitude_slider.stl",
       "openscad_log": [
         "   Volumes:         2"
       ]
@@ -547,7 +547,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/angle_ruler.stl",
+      "print_file": "modern/print/rigid/angle_ruler.stl",
       "openscad_log": [
         "   Facets:          6"
       ]
@@ -572,7 +572,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/curved_ruler_1.stl",
+      "print_file": "modern/print/tpu/curved_ruler_1.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]
@@ -597,7 +597,7 @@
         ]
       ],
       "removed_micro_bodies": 0,
-      "print_file": "modern/print/curved_ruler_2.stl",
+      "print_file": "modern/print/tpu/curved_ruler_2.stl",
       "openscad_log": [
         "   Facets:       2876"
       ]

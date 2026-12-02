@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>양도의 TPU 각도 시연</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; overflow: hidden; background: #20221f; color: #f5f1e7; font-family: 'Noto Sans CJK KR', sans-serif; }
+      #stage, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .top { position: absolute; left: 48px; top: 38px; z-index: 2; }
+      .eyebrow { color: #e66c45; font: 600 12px ui-monospace, monospace; letter-spacing: .18em; }
+      h1 { margin: 12px 0 5px; font: 500 58px 'Noto Serif CJK KR', serif; letter-spacing: -.04em; }
+      .sub { color: #aaa99f; font-size: 16px; }
+      .readout { position: absolute; right: 48px; top: 42px; z-index: 2; text-align: right; }
+      .readout strong { display: block; color: #f0be76; font: 400 66px ui-monospace, monospace; }
+      .readout span { color: #aaa99f; font: 13px ui-monospace, monospace; }
+      .bottom { position: absolute; z-index: 2; left: 48px; right: 48px; bottom: 36px; display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+      .formula { font: 15px/1.8 ui-monospace, monospace; color: #d0cec4; }
+      .formula b { color: #f0be76; font-weight: 500; }
+      .simulation { border: 1px solid #575850; padding: 10px 14px; color: #aaa99f; font: 11px ui-monospace, monospace; letter-spacing: .12em; }
+      .track { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #3e4039; z-index: 3; }
+      #progress { height: 100%; width: 0; background: #e66c45; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div class="top"><div class="eyebrow">YANGDOUI · FLEXIBLE ARC</div><h1 id="title">TPU 자 · 30°</h1><div class="sub">480mm 곡선 자를 외륜의 측정 호에 맞추기</div></div>
+    <div class="readout"><strong id="angle-readout">0.0°</strong><span id="length-readout">BENDING SIMULATION</span></div>
+    <div class="bottom"><div class="formula">R = 120 mm · L = Rθ<br><b id="formula-result">사용 62.8 mm / 전체 480 mm</b></div><div class="simulation">3D SIMULATION · NOT PHYSICAL FOOTAGE</div></div>
+    <div class="track"><div id="progress"></div></div>
+    <script type="module" src="/src/demo_renderer.js"></script>
+  </body>
+</html>

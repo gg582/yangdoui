@@ -56,7 +56,7 @@ EXPLODE = {
 }
 
 
-def export_print_mesh(mesh, variant, part):
+def export_print_mesh(mesh, variant, part, spare=""):
     printed = mesh.copy()
     if part in {"meridian_ring", "mount_screw_1", "mount_screw_2", "central_retainer"}:
         printed.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
@@ -64,7 +64,8 @@ def export_print_mesh(mesh, variant, part):
     printed.apply_translation([-center[0], -center[1], -printed.bounds[0, 2]])
     if not printed.is_watertight or not printed.is_winding_consistent:
         raise RuntimeError(f"Invalid print mesh: {variant}/{part}")
-    path = OUT / variant / "print" / f"{part}.stl"
+    material = "tpu" if part.startswith("curved_ruler") else "rigid"
+    path = OUT / variant / "print" / material / spare / f"{part}.stl"
     path.parent.mkdir(parents=True, exist_ok=True)
     printed.export(path)
     return path
@@ -114,19 +115,34 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(variant, part) for variant in ("original", "modern") for part, _, _ in PARTS]
-    meshes = {variant: [] for variant in ("original", "modern")}
+    meshes = {variant: {} for variant in ("original", "modern")}
     reports = {variant: [] for variant in ("original", "modern")}
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = [pool.submit(build_one, job) for job in jobs]
         for future in concurrent.futures.as_completed(futures):
             variant, part, path, mesh, report = future.result()
-            meshes[variant].append(mesh)
+            meshes[variant][part] = mesh
             reports[variant].append(report)
             print(f"Built {variant}/{part}: {len(mesh.faces)} faces", flush=True)
+    screw_parts = {"mount_screw_1", "mount_screw_2", "central_retainer"}
     for variant, items in meshes.items():
-        complete = trimesh.util.concatenate(items)
+        rigid = [items[part] for part, _, _ in PARTS if not part.startswith("curved_ruler")]
+        complete = trimesh.util.concatenate(rigid)
         complete.export(OUT / f"yangdoui_{variant}.stl")
         reports[variant].sort(key=lambda item: [p[0] for p in PARTS].index(item["part"]))
+        for stale in (OUT / variant / "print").glob("*.stl"):
+            stale.unlink()
+        for spare, scale in (("spares_98_5", 0.985), ("spares_97", 0.97)):
+            for part in screw_parts:
+                reduced = items[part].copy()
+                reduced.apply_transform(np.diag([scale, scale, 1.0, 1.0]))
+                export_print_mesh(reduced, variant, part, spare)
+    arc_meshes = []
+    for index, y in ((1, -90), (2, 90)):
+        arc = trimesh.load_mesh(OUT / "modern" / "print" / "tpu" / f"curved_ruler_{index}.stl")
+        arc.apply_translation([0, y, 0])
+        arc_meshes.append(arc)
+    trimesh.util.concatenate(arc_meshes).export(OUT / "yangdoui_tpu_arc_rulers.stl")
     manifest = {
         "unit": "mm",
         "diameter": 240,
@@ -155,21 +171,25 @@ def main():
             for part, name, step in PARTS
         ],
     }
+    manifest["tpu"] = "yangdoui_tpu_arc_rulers.stl"
     for variant in ("original", "modern"):
         manifest["variants"][variant]["complete"] = f"yangdoui_{variant}.stl"
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     (ROOT / "model" / "validation.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2))
     with zipfile.ZipFile(OUT / "yangdoui_parts.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for variant in ("original", "modern"):
-            for part, _, _ in PARTS:
-                path = OUT / variant / "print" / f"{part}.stl"
-                archive.write(path, f"{variant}/{part}.stl")
+            print_root = OUT / variant / "print"
+            for path in sorted(print_root.rglob("*.stl")):
+                archive.write(path, f"{variant}/{path.relative_to(print_root)}")
         archive.writestr(
             "PRINTING.txt",
-            "Units: millimetres. Print the files in the variant folders, not the assembled STL.\n"
-            "Structural parts: PLA or PETG, 0.2 mm layers, 4 walls, 30 percent infill.\n"
+            "Units: millimetres. Print one variant folder, not the assembled STL.\n"
+            "rigid: 10 PLA or PETG parts, 0.2 mm layers, 4 walls, 30 percent infill.\n"
+            "tpu: 2 TPU 95A arc rulers, 0.2 mm layers, 100 percent infill, slow print.\n"
+            "Never print the rigid and tpu folders as one material job.\n"
             "Mounting and central screws: PETG recommended, 0.16 mm layers, 6 walls.\n"
-            "Arc rulers: TPU 95A, 0.2 mm layers, 100 percent infill, slow print.\n"
+            "spares_98_5 and spares_97 each contain a complete 3-screw backup set.\n"
+            "Choose the 100, 98.5 or 97 percent screw set with the best fit.\n"
             "No supports are required in the supplied print orientations.\n"
             "The meridian ring is engraved-face down; screws are head down.\n"
             "Printed M4 threads may need one gentle trial fit; do not force a cold PLA screw.\n"

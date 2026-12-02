@@ -26,13 +26,21 @@ npm run preview
 
 ## 제공 파일
 
-- `public/models/yangdoui_modern.stl`: 연속된 현대 각도를 새긴 완성 모델
-- `public/models/yangdoui_original.stl`: 원전의 사분원 눈금과 한자 도수를 새긴 완성 모델
-- `public/models/yangdoui_parts.zip`: 두 버전의 출력 방향 배치 부품 STL 24개
+- `public/models/yangdoui_modern.stl`: 연속된 현대 각도를 새긴 경질 부품 완성 모델
+- `public/models/yangdoui_original.stl`: 원전의 사분원 눈금과 한자 도수를 새긴 경질 부품 완성 모델
+- `public/models/yangdoui_tpu_arc_rulers.stl`: TPU 전용 곡선 자 2개
+- `public/models/yangdoui_parts.zip`: 두 버전의 재료별 부품과 예비 나사 STL 36개
 - `model/yangdoui.scad`: 치수와 각도 표기를 수정할 수 있는 OpenSCAD 원본
 - `model/validation.json`: 부품별 watertight, 법선, 체적, 경계 상자 검사 결과
 
-완성 STL은 조립 상태 확인용입니다. 실제 출력에는 ZIP 안에서 `original` 또는 `modern` 중 한 세트를 선택하세요. 각 세트는 12개 부품입니다. 각 부품은 지지대 없이 출력할 방향으로 미리 배치했으며 단위는 모두 mm입니다.
+경질 완성 STL에는 TPU 자가 없습니다. 실제 출력에는 ZIP 안에서 `original` 또는 `modern` 중 한 세트를 선택하세요. 각 세트는 경질 부품 10개, TPU 자 2개, 예비 나사 6개로 구성됩니다. `rigid`와 `tpu`는 반드시 다른 재료 작업으로 분리해 출력하세요. 모든 파일은 지지대 없이 출력할 방향으로 미리 배치했으며 단위는 mm입니다.
+
+- `rigid/`: PLA·PETG용 10개
+- `tpu/`: TPU 95A용 2개
+- `rigid/spares_98_5/`: XY 98.5% 나사 3개
+- `rigid/spares_97/`: XY 97% 나사 3개
+
+기본 100% 나사가 빡빡하면 같은 빌드에 포함된 축소 나사 세트를 선택합니다.
 
 ### 재료와 출력 설정
 
@@ -94,7 +102,19 @@ pip install -r requirements-models.txt
 npm run models
 ```
 
-스크립트는 두 버전의 부품을 생성하고 닫힌 mesh와 법선 일관성을 검사합니다. 외륜 문자 주변에 생기는 0.01 mm³ 이하의 CGAL 미세 잔여체인 경우에만 제거하며, 그 외의 분리된 실체가 있으면 빌드를 중단합니다.
+스크립트는 두 버전의 부품을 생성하고 닫힌 mesh와 법선 일관성을 검사합니다. 외륜 문자 주변에 생기는 0.01 mm³ 이하의 CGAL 미세 잔여체인 경우에만 제거하며, 그 외의 분리된 실체가 있으면 빌드를 중단합니다. 경질 완성 STL과 TPU STL을 분리하고, 98.5%·97% 예비 나사도 함께 생성합니다.
+
+## 시연 영상 다시 생성
+
+FFmpeg와 Playwright Chromium이 필요합니다. 영상은 실물 촬영이 아니라 실제 STL 위에 480mm TPU 곡선 자의 곡률을 계산해 렌더링한 3D 시뮬레이션입니다.
+
+```bash
+npm install
+npx playwright install chromium ffmpeg
+npm run demos
+```
+
+`CHROMIUM_PATH` 환경 변수로 기존 Chromium 실행 파일을 지정할 수도 있습니다.
 
 ## 웹앱 기능
 
@@ -102,5 +122,6 @@ npm run models
 - 실제 STL 부품과 연결된 8단계 조립 및 자동 재생
 - 현대 각도 → 원전 사분원 눈금·라디안·정현 환산
 - 원전 제작 도판 5쪽 대조
-- 완성 STL 및 부품 ZIP 다운로드
+- 30°·60°·90° TPU 곡률과 사용 호 길이를 보여주는 3D 시연 영상
+- 경질 완성 STL, TPU 전용 STL, 예비 나사 포함 부품 ZIP 다운로드
 - 데스크톱·모바일 대응

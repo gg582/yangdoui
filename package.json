@@ -7,12 +7,14 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "models": "python3 scripts/build_models.py"
+    "models": "python3 scripts/build_models.py",
+    "demos": "node scripts/render_demos.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "vite": "^7.1.7"
   }
 }

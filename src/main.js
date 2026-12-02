@@ -65,6 +65,8 @@ const steps = [
   },
 ];
 
+const demoLengths = { 30: '62.8', 60: '125.7', 90: '188.5' };
+
 const sourceCaptions = {
   9: 'PDF 9쪽 · 자오규 외륜과 사분원 눈금',
   11: 'PDF 11쪽 · 천정수선, 지평경선과 분위선',
@@ -331,6 +333,25 @@ function bindInterface() {
     exploded = false;
     $('#explode-button').setAttribute('aria-pressed', 'false');
     $('#instrument').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  $$('.demo-tab').forEach((button) => {
+    button.addEventListener('click', () => {
+      const angle = button.dataset.angle;
+      const video = $('#tpu-demo');
+      video.pause();
+      video.src = `${BASE_URL}media/tpu_arc_${angle}.mp4`;
+      video.poster = `${BASE_URL}media/tpu_arc_${angle}.jpg`;
+      video.load();
+      $('#demo-angle').textContent = `${angle}°`;
+      $('#demo-length').textContent = `${demoLengths[angle]} mm`;
+      $$('.demo-tab').forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      video.play().catch(() => {});
+    });
   });
 
   $$('.source-tab').forEach((button) => {
